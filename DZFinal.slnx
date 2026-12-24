@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DZFinal/DZFinal.vcxproj" />
+  <Project Path="DZFinal/DZFinal.vcxproj" Id="5b005bf7-acfb-4c77-a553-452ade7db765" />
 </Solution>
