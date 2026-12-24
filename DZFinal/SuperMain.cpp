@@ -28,42 +28,42 @@ int main()
     double a3 = DelenRaznosti3Poridok;
 
     double MomentTime = 1.5;
-    double Money1_5Time = a0 + a1 * (MomentTime - t0)
+    double Money1_5Month = a0 + a1 * (MomentTime - t0)
         + a2 * (MomentTime - t0) * (MomentTime - t1)
         + a3 * (MomentTime - t0) * (MomentTime - t1) * (MomentTime - t2);
 
     std::cout << "Коэффициенты Ньютона a0 = " << a0 << ", a1 = " << a1
         << ", a2 = " << a2 << ", a3 = " << a3 << "\n";
-    std::cout << "Прибыль при t = 1.5 месяцев " << Money1_5Time << " тысяч рублей\n";
+    std::cout << "Прибыль при t = 1.5 месяцев " << Money1_5Month << " тысяч рублей\n";
 
     double CheckPogresh = 1e-6;
     if (std::fabs(a0 - (-10.0)) < CheckPogresh && std::fabs(a1 - 15.0) < CheckPogresh &&
         std::fabs(a2 - (-4.0)) < CheckPogresh && std::fabs(a3 - 0.0) < CheckPogresh &&
-        std::fabs(Money1_5Time - 9.5) < CheckPogresh)
+        std::fabs(Money1_5Month - 9.5) < CheckPogresh)
     {
         std::cout << "Сравнение с ручным расчётом полное совпадение.\n";
     }
 
     std::cout << "\nЗадание 2\n";
 
-    double LeftGranich = 0.0;
-    double RightGranich = 1.0;
+    double LeftGranichOtrezka = 0.0;
+    double RightGranichOtrezok = 1.0;
     double TochCoreni = 1e-6;
-    double MidGranich = 0.0;
+    double MidGranichOtrezka = 0.0;
     double ErrorBisection = 0.0;
     int ShetchkIteraci = 0;
 
-    while ((RightGranich - LeftGranich) / 2.0 > TochCoreni)
+    while ((RightGranichOtrezok - LeftGranichOtrezka) / 2.0 > TochCoreni)
     {
-        MidGranich = (LeftGranich + RightGranich) / 2.0;
+        MidGranichOtrezka = (LeftGranichOtrezka + RightGranichOtrezok) / 2.0;
 
-        double ZnachenieLeftOtrezka = a0 + a1 * (LeftGranich - t0)
-            + a2 * (LeftGranich - t0) * (LeftGranich - t1)
-            + a3 * (LeftGranich - t0) * (LeftGranich - t1) * (LeftGranich - t2);
+        double ZnachenieLeftOtrezka = a0 + a1 * (LeftGranichOtrezka - t0)
+            + a2 * (LeftGranichOtrezka - t0) * (LeftGranichOtrezka - t1)
+            + a3 * (LeftGranichOtrezka - t0) * (LeftGranichOtrezka - t1) * (LeftGranichOtrezka - t2);
 
-        double ZnachenieMidOtrezka = a0 + a1 * (MidGranich - t0)
-            + a2 * (MidGranich - t0) * (MidGranich - t1)
-            + a3 * (MidGranich - t0) * (MidGranich - t1) * (MidGranich - t2);
+        double ZnachenieMidOtrezka = a0 + a1 * (MidGranichOtrezka - t0)
+            + a2 * (MidGranichOtrezka - t0) * (MidGranichOtrezka - t1)
+            + a3 * (MidGranichOtrezka - t0) * (MidGranichOtrezka - t1) * (MidGranichOtrezka - t2);
 
         if (std::fabs(ZnachenieMidOtrezka) < 1e-12)
         {
@@ -71,17 +71,17 @@ int main()
         }
         else if (ZnachenieLeftOtrezka * ZnachenieMidOtrezka < 0.0)
         {
-            RightGranich = MidGranich;
+            RightGranichOtrezok = MidGranichOtrezka;
         }
         else
         {
-            LeftGranich = MidGranich;
+            LeftGranichOtrezka = MidGranichOtrezka;
         }
         ShetchkIteraci++;
     }
 
-    double Root = (LeftGranich + RightGranich) / 2.0;
-    ErrorBisection = (RightGranich - LeftGranich) / 2.0;
+    double Root = (LeftGranichOtrezka + RightGranichOtrezok) / 2.0;
+    ErrorBisection = (RightGranichOtrezok - LeftGranichOtrezka) / 2.0;
 
     std::cout << "Найденный корень (срок безубыточности) " << Root << " месяцев\n";
     std::cout << "Погрешность программного расчёта " << ErrorBisection << " месяцев (итераций " << ShetchkIteraci << ")\n";
@@ -99,15 +99,15 @@ int main()
 
     double ZnacheniePervoiIntegral = a0 + a1 * (DownPredelIntegral - t0) + a2 * (DownPredelIntegral - t0) * (DownPredelIntegral - t1) + a3 * (DownPredelIntegral - t0) * (DownPredelIntegral - t1) * (DownPredelIntegral - t2);
     double ZnacheniePosledIntegral = a0 + a1 * (UpPredelIntegral - t0) + a2 * (UpPredelIntegral - t0) * (UpPredelIntegral - t1) + a3 * (UpPredelIntegral - t0) * (UpPredelIntegral - t1) * (UpPredelIntegral - t2);
-    double SummaFictionAllUzl = (ZnacheniePervoiIntegral + ZnacheniePosledIntegral) / 2.0;
+    double SummaFictionAllUzlah = (ZnacheniePervoiIntegral + ZnacheniePosledIntegral) / 2.0;
 
     for (int i = 1; i < n; i++)
     {
         double x = DownPredelIntegral + i * h;
         double FictionalNuitonMnogoChlen = a0 + a1 * (x - t0) + a2 * (x - t0) * (x - t1) + a3 * (x - t0) * (x - t1) * (x - t2);
-        SummaFictionAllUzl += FictionalNuitonMnogoChlen;
+        SummaFictionAllUzlah += FictionalNuitonMnogoChlen;
     }
-    double ProshlIntegral = SummaFictionAllUzl * h;
+    double ProshlIntegral = SummaFictionAllUzlah * h;
     double SaveIntegralN3 = ProshlIntegral;
 
     double TekushIntegral = 0.0;
